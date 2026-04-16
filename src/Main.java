@@ -1,8 +1,38 @@
-import java.util.Scanner;
-
 public class QuantityMeasurementApp {
 
-    // METHOD TO VALIDATE INPUT
+    // FEET CLASS
+    static class Feet {
+        private double value;
+
+        public Feet(String input) {
+            if (!isNumeric(input)) {
+                throw new IllegalArgumentException("Invalid Feet value: " + input);
+            }
+            this.value = Double.parseDouble(input);
+        }
+
+        public boolean equals(Feet other) {
+            return this.value == other.value;
+        }
+    }
+
+    // INCHES CLASS
+    static class Inches {
+        private double value;
+
+        public Inches(String input) {
+            if (!isNumeric(input)) {
+                throw new IllegalArgumentException("Invalid Inches value: " + input);
+            }
+            this.value = Double.parseDouble(input);
+        }
+
+        public boolean equals(Inches other) {
+            return this.value == other.value;
+        }
+    }
+
+    // COMMON VALIDATION
     public static boolean isNumeric(String input) {
         try {
             Double.parseDouble(input);
@@ -12,35 +42,42 @@ public class QuantityMeasurementApp {
         }
     }
 
-    // METHOD TO COMPARE FEET VALUES
-    public static boolean areEqual(double value1, double value2) {
-        return value1 == value2;
+    // STATIC METHOD FOR FEET CHECK
+    public static boolean checkFeetEquality(String f1, String f2) {
+        Feet feet1 = new Feet(f1);
+        Feet feet2 = new Feet(f2);
+        return feet1.equals(feet2);
     }
 
+    // STATIC METHOD FOR INCHES CHECK
+    public static boolean checkInchesEquality(String i1, String i2) {
+        Inches in1 = new Inches(i1);
+        Inches in2 = new Inches(i2);
+        return in1.equals(in2);
+    }
+
+    // MAIN METHOD
     public static void main(String[] args) {
 
-        Scanner sc = new Scanner(System.in);
+        try {
+            // HARDCODED VALUES
+            String feet1 = "5";
+            String feet2 = "5";
 
-        System.out.print("Enter first value in feet: ");
-        String input1 = sc.next();
+            String inch1 = "12";
+            String inch2 = "12";
 
-        System.out.print("Enter second value in feet: ");
-        String input2 = sc.next();
+            boolean feetEqual = checkFeetEquality(feet1, feet2);
+            boolean inchesEqual = checkInchesEquality(inch1, inch2);
 
-        // VALIDATION
-        if (!isNumeric(input1) || !isNumeric(input2)) {
-            System.out.println(" Invalid input. Please enter numeric values.");
-            return;
-        }
+            if (feetEqual && inchesEqual) {
+                System.out.println("✅ Measurements are Equal");
+            } else {
+                System.out.println("❌ Measurements are Not Equal");
+            }
 
-        double feet1 = Double.parseDouble(input1);
-        double feet2 = Double.parseDouble(input2);
-
-        // COMPARISON
-        if (areEqual(feet1, feet2)) {
-            System.out.println("Measurements are Equal");
-        } else {
-            System.out.println(" Measurements are Not Equal");
+        } catch (IllegalArgumentException e) {
+            System.out.println("❌ ERROR: " + e.getMessage());
         }
     }
 }
