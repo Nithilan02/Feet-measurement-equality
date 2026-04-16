@@ -1,34 +1,43 @@
-public class QuantityMeasurementApp {
+import java.util.*;
 
-    // FEET CLASS
-    static class Feet {
+public class Main {
+
+    // GENERIC QUANTITY CLASS
+    static class Quantity {
+
         private double value;
+        private String unit;
 
-        public Feet(String input) {
-            if (!isNumeric(input)) {
-                throw new IllegalArgumentException("Invalid Feet value: " + input);
+        // CONVERSION FACTORS TO FEET
+        private static final Map<String, Double> conversionMap = new HashMap<>();
+
+        static {
+            conversionMap.put("feet", 1.0);
+            conversionMap.put("inches", 1.0 / 12);
+        }
+
+        public Quantity(String value, String unit) {
+
+            if (!isNumeric(value)) {
+                throw new IllegalArgumentException("Invalid numeric value: " + value);
             }
-            this.value = Double.parseDouble(input);
-        }
 
-        public boolean equals(Feet other) {
-            return this.value == other.value;
-        }
-    }
-
-    // INCHES CLASS
-    static class Inches {
-        private double value;
-
-        public Inches(String input) {
-            if (!isNumeric(input)) {
-                throw new IllegalArgumentException("Invalid Inches value: " + input);
+            if (!conversionMap.containsKey(unit.toLowerCase())) {
+                throw new IllegalArgumentException("Unsupported unit: " + unit);
             }
-            this.value = Double.parseDouble(input);
+
+            this.value = Double.parseDouble(value);
+            this.unit = unit.toLowerCase();
         }
 
-        public boolean equals(Inches other) {
-            return this.value == other.value;
+        // CONVERT TO BASE UNIT (FEET)
+        public double toFeet() {
+            return value * conversionMap.get(unit);
+        }
+
+        // EQUALITY CHECK
+        public boolean equals(Quantity other) {
+            return Double.compare(this.toFeet(), other.toFeet()) == 0;
         }
     }
 
@@ -42,35 +51,15 @@ public class QuantityMeasurementApp {
         }
     }
 
-    // STATIC METHOD FOR FEET CHECK
-    public static boolean checkFeetEquality(String f1, String f2) {
-        Feet feet1 = new Feet(f1);
-        Feet feet2 = new Feet(f2);
-        return feet1.equals(feet2);
-    }
-
-    // STATIC METHOD FOR INCHES CHECK
-    public static boolean checkInchesEquality(String i1, String i2) {
-        Inches in1 = new Inches(i1);
-        Inches in2 = new Inches(i2);
-        return in1.equals(in2);
-    }
-
     // MAIN METHOD
     public static void main(String[] args) {
 
         try {
-            // HARDCODED VALUES
-            String feet1 = "5";
-            String feet2 = "5";
+            // HARDCODED INPUTS
+            Quantity q1 = new Quantity("5", "feet");
+            Quantity q2 = new Quantity("60", "inches");
 
-            String inch1 = "12";
-            String inch2 = "12";
-
-            boolean feetEqual = checkFeetEquality(feet1, feet2);
-            boolean inchesEqual = checkInchesEquality(inch1, inch2);
-
-            if (feetEqual && inchesEqual) {
+            if (q1.equals(q2)) {
                 System.out.println("✅ Measurements are Equal");
             } else {
                 System.out.println("❌ Measurements are Not Equal");
