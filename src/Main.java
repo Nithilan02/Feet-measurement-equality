@@ -1,13 +1,46 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
-    //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-    // to see how IntelliJ IDEA suggests fixing it.
-    IO.println(String.format("Hello and welcome!"));
+import java.util.Scanner;
 
-    for (int i = 1; i <= 5; i++) {
-        //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-        // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        IO.println("i = " + i);
+public class QuantityMeasurementApp {
+
+    // METHOD TO VALIDATE INPUT
+    public static boolean isNumeric(String input) {
+        try {
+            Double.parseDouble(input);
+            return true;
+        } catch (NumberFormatException e) {
+            return false;
+        }
+    }
+
+    // METHOD TO COMPARE FEET VALUES
+    public static boolean areEqual(double value1, double value2) {
+        return value1 == value2;
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter first value in feet: ");
+        String input1 = sc.next();
+
+        System.out.print("Enter second value in feet: ");
+        String input2 = sc.next();
+
+        // VALIDATION
+        if (!isNumeric(input1) || !isNumeric(input2)) {
+            System.out.println(" Invalid input. Please enter numeric values.");
+            return;
+        }
+
+        double feet1 = Double.parseDouble(input1);
+        double feet2 = Double.parseDouble(input2);
+
+        // COMPARISON
+        if (areEqual(feet1, feet2)) {
+            System.out.println("Measurements are Equal");
+        } else {
+            System.out.println(" Measurements are Not Equal");
+        }
     }
 }
